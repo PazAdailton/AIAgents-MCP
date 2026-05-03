@@ -1,0 +1,25 @@
+const { chromium } = require('@playwright/test');
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage();
+  await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
+  await page.getByLabel('Username').fill('rahulshettyacademy');
+  await page.getByLabel('Password').fill('Learning@830$3mK2');
+  await page.getByRole('checkbox', { name: /I Agree to the terms and conditions/i }).check();
+  await page.getByRole('button', { name: 'Sign In' }).click();
+  await page.waitForURL('**/shop', { timeout: 15000 });
+  console.log('url', page.url());
+  const links = await page.locator('a').allTextContents();
+  console.log('aTexts', JSON.stringify(links));
+  const navLinks = await page.locator('nav a').allTextContents();
+  console.log('navLinks', JSON.stringify(navLinks));
+  const checkout = await page.locator('a', { hasText: 'Checkout' }).count();
+  console.log('checkout count', checkout);
+  const checkoutAll = await page.locator('a:has-text("Checkout")').count();
+  console.log('checkout a:has-text', checkoutAll);
+  const cards = await page.locator('.card').count();
+  console.log('cards', cards);
+  const iphoneButton = await page.locator('.card', { hasText: 'iphone X' }).locator('button').count();
+  console.log('iphone button count', iphoneButton);
+  await browser.close();
+})();

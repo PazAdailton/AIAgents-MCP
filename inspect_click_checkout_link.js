@@ -1,0 +1,25 @@
+const { chromium } = require('@playwright/test');
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage();
+  await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
+  await page.getByLabel('Username').fill('rahulshettyacademy');
+  await page.getByLabel('Password').fill('Learning@830$3mK2');
+  await page.getByRole('checkbox', { name: /I Agree to the terms and conditions/i }).check();
+  await page.getByRole('button', { name: 'Sign In' }).click();
+  await page.waitForURL('**/shop', { timeout: 15000 });
+  await page.locator('.card', { hasText: 'iphone X' }).locator('button', { hasText: 'Add' }).click();
+  await page.waitForTimeout(2000);
+  const checkoutLink = page.locator('a:has-text("Checkout")');
+  console.log('checkoutLink count', await checkoutLink.count());
+  console.log('checkoutLink visible', await checkoutLink.isVisible());
+  console.log('checkoutLink text', await checkoutLink.first().textContent());
+  console.log('checkoutLink outer', await checkoutLink.first().evaluate(e => e.outerHTML));
+  console.log('checkoutLink href', await checkoutLink.first().getAttribute('href'));
+  await checkoutLink.first().click();
+  console.log('after click url', page.url());
+  await page.waitForTimeout(2000);
+  console.log('after click url2', page.url());
+  console.log('body snippet after click', (await page.locator('body').innerText()).slice(0,400));
+  await browser.close();
+})();

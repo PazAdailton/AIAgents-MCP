@@ -1,0 +1,23 @@
+const { chromium } = require('@playwright/test');
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage();
+  await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
+  await page.getByLabel('Username').fill('rahulshettyacademy');
+  await page.getByLabel('Password').fill('Learning@830$3mK2');
+  await page.getByRole('checkbox', { name: /I Agree to the terms and conditions/i }).check();
+  await page.getByRole('button', { name: 'Sign In' }).click();
+  await page.waitForURL('**/shop', { timeout: 15000 });
+  await page.locator('.card', { hasText: 'iphone X' }).locator('button', { hasText: 'Add' }).click();
+  await page.waitForTimeout(3000);
+  console.log('after add url', page.url());
+  const allLinks = await page.locator('a').allTextContents();
+  console.log('links', JSON.stringify(allLinks));
+  const checkoutLinkCount = await page.locator('a', { hasText: 'Checkout' }).count();
+  console.log('checkoutLinkCount', checkoutLinkCount);
+  const checkoutButtonCount = await page.locator('button', { hasText: 'Checkout' }).count();
+  console.log('checkoutButtonCount', checkoutButtonCount);
+  const body = await page.locator('body').innerText();
+  console.log('body snippet', body.slice(0,500));
+  await browser.close();
+})();
